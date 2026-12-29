@@ -451,6 +451,18 @@ html.immersive-on #toast.on{transform:translateX(-50%) translateY(0)}
 .map-attr a{color:inherit; text-decoration:underline; text-underline-offset:2px}
 #stage.fp .map-attr{top:56px; right:10px; bottom:auto}
 #legend.on{bottom:38px}
+/* by SIHA 제작자 워터마크 — 3D 스테이지 우측 하단(© 지도 출처 칩 위, HUD·버튼보다 낮은 z-index) */
+.by-siha{
+  position:absolute; right:12px; bottom:37px; z-index:3; pointer-events:none;
+  user-select:none; -webkit-user-select:none;
+  font-family:Pretendard, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-size:11px; font-weight:600; letter-spacing:.1em; line-height:1.1;
+  color:rgba(255,255,255,.72); text-shadow:0 1px 4px rgba(0,20,50,.45);
+  white-space:nowrap;
+}
+@media (max-width:767px){ .by-siha{font-size:10px; right:10px} }
+#stage.fp .by-siha{top:86px; bottom:auto; right:12px}
+#app.immersive .by-siha{bottom:calc(env(safe-area-inset-bottom) + 74px)}
 @media (max-width:899px), (orientation:landscape) and (max-height:520px){
   .legend .lg.hint{display:none}
 }
@@ -670,6 +682,8 @@ button.bus-block-head:hover{background:var(--fill2)}
 
       <div class="map-attr" id="mapAttr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a></div>
 
+      <span class="by-siha" aria-hidden="true">by SIHA · AISTI</span>
+
       <div id="immHud">
         <div class="imm-top">
           <span class="imm-status" id="immLabel">죽전 캠퍼스 · 낮</span>
@@ -853,7 +867,7 @@ button.bus-block-head:hover{background:var(--fill2)}
       <p>본 페이지는 단국대학교의 공식 제작물·공식 서비스가 아니며, 단국대학교의 승인이나 보증을 받지 않은 <b>개인 제작 비공식 포트폴리오·교육용 시각화</b>입니다. 단국대학교 시그니처 로고와 교가(가사·악보)의 권리는 각 권리자(단국대학교 등)에게 있습니다. 배경음악은 공식 교가 악보 이미지를 판독해 합성한 연주 BGM으로, 단국대학교의 공식 음원(녹음)이 아닙니다.</p>
     </div>
     <div class="aisti-credit">
-      <span>이 시뮬레이터는 <b>AISTI — AI 교육·컨설팅</b>에서 만들었습니다.</span>
+      <span>이 시뮬레이터는 <b>AISTI (by SIHA)</b>에서 설계·제작했습니다.</span>
       <a href="https://aisti.kr" target="_blank" rel="noopener">aisti.kr ↗</a>
     </div>
   </div>
